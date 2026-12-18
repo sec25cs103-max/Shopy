@@ -1,0 +1,114 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopEase - Online Shopping</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <div class="logo">🛍️ ShopEase</div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#products">Products</a>
+        <a href="#sell">Sell Product</a>
+        <a href="#orders">My Orders</a>
+    </nav>
+
+    <div class="header-actions">
+        <button onclick="showCart()">🛒 Cart <span id="cart-count">0</span></button>
+        <button onclick="showWishlist()">❤️ Wishlist</button>
+        <button onclick="showLogin()" id="account-button">Login</button>
+    </div>
+</header>
+
+<section class="hero" id="home">
+    <div>
+        <p class="tagline">YOUR ONE-STOP SHOPPING DESTINATION</p>
+        <h1>Discover Amazing Products!</h1>
+        <p>Shop your favourites at the best prices.</p>
+        <a href="#products" class="shop-btn">Shop Now →</a>
+    </div>
+    <div class="hero-art">🛍️ 🎧 ⌚ 👟</div>
+</section>
+
+<section class="features">
+    <div>🚚 <b>Fast Delivery</b><small>Quick doorstep delivery</small></div>
+    <div>🔒 <b>Secure Shopping</b><small>Safe demo checkout</small></div>
+    <div>💯 <b>Best Quality</b><small>Products you will love</small></div>
+    <div>🎧 <b>Customer Support</b><small>We're here to help</small></div>
+</section>
+
+<main>
+    <section class="section" id="products">
+        <div class="section-heading">
+            <div>
+                <h2>Explore Products ✨</h2>
+                <p>Find something you love.</p>
+            </div>
+            <input type="search" id="search-input"
+                   placeholder="🔍 Search products..."
+                   oninput="renderProducts()">
+        </div>
+
+        <div class="categories">
+            <button onclick="filterProducts('All')">All</button>
+            <button onclick="filterProducts('Electronics')">Electronics</button>
+            <button onclick="filterProducts('Fashion')">Fashion</button>
+            <button onclick="filterProducts('Accessories')">Accessories</button>
+        </div>
+
+        <div class="product-grid" id="product-list"></div>
+    </section>
+
+    <section class="section sell-section" id="sell">
+        <h2>📦 Sell Your Product</h2>
+        <p>Upload your own product and display it in ShopEase.</p>
+
+        <form id="product-form" class="sell-form">
+            <input type="text" id="product-name" placeholder="Product Name" required>
+            <input type="number" id="product-price" placeholder="Price (₹)" min="1" required>
+
+            <select id="product-category" required>
+                <option value="">Select Category</option>
+                <option>Electronics</option>
+                <option>Fashion</option>
+                <option>Accessories</option>
+            </select>
+
+            <textarea id="product-description" placeholder="Product Description" required></textarea>
+
+            <label for="product-image">Upload Product Image</label>
+            <input type="file" id="product-image" accept="image/*" required>
+
+            <button type="submit" class="primary-btn">+ Post Product</button>
+        </form>
+    </section>
+
+    <section class="section" id="orders">
+        <h2>📋 My Orders</h2>
+        <div id="orders-list"></div>
+    </section>
+</main>
+
+<footer>
+    <h2>🛍️ ShopEase</h2>
+    <p>Making online shopping simple and enjoyable.</p>
+    <p>© 2026 ShopEase. Demo shopping website.</p>
+</footer>
+
+<!-- General popup -->
+<div class="modal" id="main-modal">
+    <div class="modal-content">
+        <button class="close-btn" onclick="closeModal()">✕</button>
+        <div id="modal-body"></div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
